@@ -4,47 +4,24 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  base: './', // Use relative paths for better CloudFront compatibility
+  define: {
+    // Ensure proper React environment
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   build: {
     // Increase chunk size warning limit to 1000kb
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         // Manual chunk splitting for better caching and loading
-        manualChunks: (id: string) => {
-          // Vendor chunks - separate large libraries
-          if (id.indexOf('node_modules') !== -1) {
-            if (id.indexOf('react') !== -1 && (id.indexOf('react-dom') !== -1 || id.indexOf('/react/') !== -1)) {
-              return 'react-vendor'
-            }
-            if (id.indexOf('react-router') !== -1) {
-              return 'router-vendor'
-            }
-            if (id.indexOf('react-hook-form') !== -1 || id.indexOf('@hookform') !== -1 || id.indexOf('zod') !== -1) {
-              return 'form-vendor'
-            }
-            if (id.indexOf('recharts') !== -1) {
-              return 'chart-vendor'
-            }
-            if (id.indexOf('clsx') !== -1 || id.indexOf('tailwind-merge') !== -1) {
-              return 'ui-vendor'
-            }
-            // Other node_modules
-            return 'vendor'
-          }
-          
-          // App chunks - separate by feature
-          if (id.indexOf('/pages/') !== -1) {
-            return 'pages'
-          }
-          if (id.indexOf('/components/ui/') !== -1) {
-            return 'ui-components'
-          }
-          if (id.indexOf('/contexts/') !== -1) {
-            return 'contexts'
-          }
-          if (id.indexOf('/utils/') !== -1) {
-            return 'utils'
-          }
+        manualChunks: {
+          // Keep React and React-DOM together to avoid hook issues
+          'react-vendor': ['react', 'react-dom'],
+          'router-vendor': ['react-router-dom'],
+          'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
+          'chart-vendor': ['recharts'],
+          'ui-vendor': ['clsx', 'tailwind-merge'],
         },
         // Ensure consistent chunk naming
         chunkFileNames: 'assets/[name]-[hash].js',
@@ -52,8 +29,8 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash].[ext]',
       },
     },
-    // Optimize build
-    target: 'esnext',
+    // Optimize build for production
+    target: 'es2015', // Better browser compatibility
     minify: 'esbuild',
     sourcemap: false,
     // Optimize dependencies
