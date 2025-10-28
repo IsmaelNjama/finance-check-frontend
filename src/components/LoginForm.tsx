@@ -162,7 +162,7 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
                 <p className="text-sm font-medium text-gray-700">Demo Credentials</p>
               </div>
               <div className="text-xs text-gray-600 space-y-1">
-                <p><strong>Email:</strong> demo@example.com</p>
+                <p><strong>Email:</strong> khumbo@example.com</p>
                 <p><strong>Email:</strong> user@test.com</p>
                 <p><strong>Password:</strong> Any password (6+ characters)</p>
               </div>

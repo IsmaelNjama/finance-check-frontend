@@ -93,8 +93,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 const DEMO_USERS = [
   {
     id: '1',
-    email: 'demo@example.com',
-    name: 'Demo User',
+    email: 'khumbo@example.com',
+    name: 'Khumbo',
     createdAt: new Date('2024-01-01')
   },
   {
